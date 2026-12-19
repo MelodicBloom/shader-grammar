@@ -1,0 +1,47 @@
+{
+  "specVersion": "aether-build-spec-0.1",
+  "status": "draft-for-review",
+  "modelVersion": "elliptic-torus-v3",
+  "rendererVersion": "lit-contours-v3",
+  "designBaseline": "B / Creative Observatory",
+  "parameters": {
+    "expansion": {"min": 0, "max": 1, "step": 0.01, "default": 0.65, "unit": "dimensionless"},
+    "harmonics": {"min": 3, "max": 12, "step": 1, "default": 6, "unit": "count"},
+    "torsion": {"min": 0, "max": 1, "step": 0.01, "default": 0.38, "unit": "dimensionless"},
+    "hue": {"min": 0, "max": 1, "step": 0.01, "default": 0.48, "unit": "cycles"},
+    "exposure": {"min": 0.6, "max": 1.6, "step": 0.05, "default": 1, "unit": "linear gain"},
+    "contourOpacity": {"min": 0.2, "max": 0.65, "step": 0.05, "default": 0.45, "unit": "coverage strength"},
+    "contourCount": {"enum": [24, 48], "default": 48},
+    "contourWidth": {"min": 0.75, "max": 1.5, "step": 0.25, "default": 1, "unit": "CSS pixels"},
+    "rx": {"min": -180, "maxExclusive": 180, "step": 0.1, "default": 52, "unit": "degrees"},
+    "ry": {"min": -180, "maxExclusive": 180, "step": 0.1, "default": -18, "unit": "degrees"},
+    "rz": {"min": -180, "maxExclusive": 180, "step": 0.1, "default": 16, "unit": "degrees"},
+    "distance": {"min": 2.8, "max": 6.5, "step": 0.01, "default": 4.2, "unit": "model units"},
+    "phase": {"min": 0, "maxExclusive": 360, "step": 0.001, "default": 0, "unit": "degrees"}
+  },
+  "geometryConstants": {"majorBase": 0.76, "majorExpansion": 0.12, "lobeAmplitude": 0.09, "tubeBase": 0.22, "tubeExpansion": 0.07, "ellipseRatio": 0.72, "heightAmplitude": 0.055},
+  "camera": {"projection": "perspective", "fovYDegrees": 42, "near": 0.1, "far": 30, "portraitFit": "distance / min(1, aspect)"},
+  "motion": {"phaseDegreesPerSecond": 12, "bookmarkDurationMs": 450, "bookmarkEase": "s*s*(3-2*s)", "reducedMotion": "paused; bookmarks jump to endpoint", "dragDegreesPerCssPixel": 0.4, "dragActivationCssPixels": 4},
+  "lighting": {
+    "id": "studio-v1", "frame": "world", "directionConvention": "unit vector from surface toward distant light; azimuth +X toward +Y, elevation XY toward +Z",
+    "ambient": 0.04,
+    "key": {"azimuthDegrees": 135, "elevationDegrees": 45, "intensity": 1, "colorSRGB": "#FFF1DD"},
+    "fill": {"azimuthDegrees": 315, "elevationDegrees": 30, "intensity": 0.2, "colorSRGB": "#B2DBFF"},
+    "rim": {"azimuthDegrees": 45, "elevationDegrees": -30, "intensity": 0.15, "colorSRGB": "#8ABEFF"}
+  },
+  "material": {"id": "graphite-satin-v1", "baseColorSRGB": "#24313B", "diffuseWeight": 0.82, "specularWeight": 0.18, "specularExponent": 48, "contourEmissionGain": 1, "bloom": 0, "toneMap": "x/(1+x)", "outputEncoding": "sRGB"},
+  "qualityProfiles": {
+    "reference": {"segmentsU": 192, "segmentsV": 48, "pixelRatio": 1, "antialias": false},
+    "balanced": {"segmentsU": 192, "segmentsV": 48, "pixelRatioCap": 1.5, "antialias": true},
+    "low": {"segmentsU": 128, "segmentsV": 32, "pixelRatio": 1, "antialias": false}
+  },
+  "designTokens": {"background": "#090D12", "panel": "#111820", "text": "#ECF1F5", "secondaryText": "#A2B1BD", "action": "#B9F5D0", "axisX": "#FF8F7E", "axisY": "#B9F5D0", "axisZ": "#86B5FF", "controlLabelPx": 14, "bodyPx": 16, "helpPx": 12, "touchTargetPx": 44},
+  "captureProfile": {"width": 960, "height": 640, "quality": "reference", "phasePaused": true},
+  "fixtures": [
+    {"id": "resonance", "expansion": 0.65, "harmonics": 6, "torsion": 0.38, "hue": 0.48, "phase": 0, "rx": 52, "ry": -18, "rz": 16, "distance": 4.2},
+    {"id": "solar-bloom", "expansion": 0.9, "harmonics": 9, "torsion": 0.72, "hue": 0.08, "phase": 90, "rx": 38, "ry": 24, "rz": -12, "distance": 4.2},
+    {"id": "afterglow", "expansion": 0.35, "harmonics": 4, "torsion": 0.18, "hue": 0.72, "phase": 180, "rx": 68, "ry": -28, "rz": 32, "distance": 4.2}
+  ],
+  "benchmarkTargets": {"frameIntervalP95Ms": 33.34, "inputToVisibleP95Ms": 100, "viewportResizeOnUiActionPx": 0, "cpuOrthogonalityTolerance": 1e-12, "cpuPairDistanceTolerance": 1e-10, "gpuModelCoordinateTolerance": 1e-5, "repeatReadbackDifferentBytes": 0},
+  "openDecisions": ["Confirm reference desktop hardware and mobile hardware before performance sign-off", "Review B art-direction baseline; generated concepts remain illustrative", "Choose analytic versus geometry contour implementation after controlled profiling", "Retain legacy v2 renderer or clearly label migration before publishing changed v2-link behavior"]
+}
