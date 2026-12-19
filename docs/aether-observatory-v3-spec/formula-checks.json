@@ -1,0 +1,19 @@
+{
+  "scope": "Numerical verification of draft formulas only; no shader/browser/hardware/user-study validation",
+  "samples": 5632,
+  "states": 11,
+  "checksPassed": [
+    "u/v periodic closure",
+    "analytic derivative versus central differences",
+    "nonzero sampled Jacobian",
+    "radial lower bound",
+    "rigid pairwise distance invariance",
+    "parameterization-independent true torsion",
+    "fixture bounds"
+  ],
+  "maxSeamError": 4.325597599836452e-15,
+  "maxDerivativeError": 7.637999344767173e-10,
+  "maxPairDistanceError": 3.3306690738754696e-16,
+  "minSampledJacobianNorm": 0.07131345000011681,
+  "radialSupportChangeAtFixedU": 0.03850584484663688
+}
